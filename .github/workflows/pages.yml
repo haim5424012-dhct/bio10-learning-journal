@@ -1,0 +1,65 @@
+name: Deploy BIO10 Learning Journal to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f index.html
+          test -f app.js
+          test -f styles/main.css
+          test -f styles/enhancements.css
+          test -f data/project-topics-da1.json
+          test -f data/resources.json
+          python -m json.tool data/project-topics-da1.json >/dev/null
+          python -m json.tool data/resources.json >/dev/null
+          test "$(find tai-nguyen -maxdepth 1 -type f -name '*.html' | wc -l)" -eq 8
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          topics = json.loads(Path('data/project-topics-da1.json').read_text(encoding='utf-8'))
+          resources = json.loads(Path('data/resources.json').read_text(encoding='utf-8'))
+          assert len([item for item in topics if item.get('status') == 'PUBLISHED']) == 8
+          published = [item for item in resources if item.get('status') == 'PUBLISHED']
+          assert len(published) == 8
+          assert all(Path(item['path']).is_file() for item in published)
+          PY
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

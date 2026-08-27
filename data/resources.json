@@ -1,0 +1,10 @@
+[
+  {"id":"r1","title":"Mẫu cấu trúc báo cáo DA1","type":"HTML · in được","path":"tai-nguyen/mau-bao-cao.html","status":"PUBLISHED"},
+  {"id":"r2","title":"Dàn ý bài trình bày 12 slide","type":"HTML · in được","path":"tai-nguyen/mau-ppt.html","status":"PUBLISHED"},
+  {"id":"r3","title":"Rubric DA1 thang 10 điểm","type":"HTML · bảng tiêu chí","path":"tai-nguyen/rubric.html","status":"PUBLISHED"},
+  {"id":"r4","title":"Phiếu tự chấm bằng minh chứng","type":"HTML · in được","path":"tai-nguyen/phieu-tu-cham.html","status":"PUBLISHED"},
+  {"id":"r5","title":"Hướng dẫn nộp bài","type":"HTML · checklist","path":"tai-nguyen/huong-dan-nop-bai.html","status":"PUBLISHED"},
+  {"id":"r6","title":"Trích nguồn và khai báo AI","type":"HTML · hướng dẫn","path":"tai-nguyen/trich-nguon-va-ai.html","status":"PUBLISHED"},
+  {"id":"r7","title":"Quy tắc dữ liệu và hình ảnh","type":"HTML · an toàn dữ liệu","path":"tai-nguyen/chinh-sach-du-lieu.html","status":"PUBLISHED"},
+  {"id":"r8","title":"Phiếu duyệt kế hoạch thu thập dữ liệu","type":"HTML · giáo viên duyệt","path":"tai-nguyen/phieu-duyet-du-lieu.html","status":"PUBLISHED"}
+]
